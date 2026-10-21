@@ -2,5 +2,9 @@
 name = "wasmai"
 version = "0.1.0"
 edition = "2024"
+rust-version = "1.85"
+description = "A credit-aware coding agent with org-owned WASM inference (a research scaffold, being folded into wasi-warden)"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/dhilipsiva/wasmai"
 
 [dependencies]

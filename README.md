@@ -57,7 +57,7 @@ Router + Redaction Gateway  (capture every step)
 4. **Save for training** — the whole escalated conversation (weaker-tier attempts as rejects, frontier answer as chosen gold) is redacted and stored for the **next scheduled fine-tune**, so org models learn those hard cases and escalate less next cycle.
 
 Full phased plan, invariants, and ship gates: **[TODO.md](./TODO.md)**.  
-Research notes: **[docs/](./docs/)**.  
+Research notes: **[docs/](./docs/README.md)**. Product decision: wasmai is being folded into wasi-warden (decision D8 under ADR-0001's thesis C in [products/DECISIONS.md](https://github.com/dhilipsiva/products/blob/main/DECISIONS.md)).  
 Agent project memory: **[AGENTS.md](./AGENTS.md)**.
 
 ---
@@ -77,7 +77,7 @@ Agent project memory: **[AGENTS.md](./AGENTS.md)**.
 - Per-turn tokens + credits; budget caps; `route_reason` logged
 - Escalated sessions (especially frontier rescues) prioritized for next train job
 ### Inference (org models)
-- Rust + Candle / WASI-NN · `wasm32-wasi` · WasmEdge GGML plugin
+- Rust + Candle / WASI-NN · `wasm32-wasip1` · WasmEdge GGML plugin
 - Binary GPU offload (`N_GPU_LAYERS=0` or `99`) · `try_load_gpu` CPU fallback
 - Confidence scores for escalation
 
@@ -110,7 +110,7 @@ Current repo: single Hello World binary in `src/main.rs` — implementation trac
 ## Quickstart (today)
 
 ```bash
-# Requires Rust ≥ 1.80 (edition 2024 package)
+# Requires Rust ≥ 1.85 (edition 2024)
 cargo run
 ```
 
@@ -184,7 +184,7 @@ Implementation should follow **[TODO.md](./TODO.md)** phase order and **[AGENTS.
 
 ## License
 
-TBD — add a root `LICENSE` before public release (see TODO Phase 0).
+Licensed under either of [Apache License, Version 2.0](LICENSE-APACHE) or [MIT license](LICENSE-MIT) at your option.
 
 ---
 

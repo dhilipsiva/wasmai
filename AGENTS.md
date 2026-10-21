@@ -85,5 +85,5 @@ Credit-aware coding agent + multi-provider session capture → continual trainin
 ## References
 
 - Roadmap: `TODO.md`  
-- Architecture research: `docs/meta.md`, `docs/gemini.md`, `docs/grok-code.md`  
+- Architecture research: `docs/distillation-and-cluster-report.md`, `docs/dual-mode-wasm-architecture.md`, `docs/agent-build-plan-10-steps.md` (index: `docs/README.md`)  
 - Continual learning / redaction / DPO-FIM: integrated into `TODO.md` Phase 3A–3C  

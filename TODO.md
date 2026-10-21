@@ -1,6 +1,6 @@
 # wasmai — Whiteboard → Production TODO
 
-> Consolidated from `docs/*` (deepseek, gemini, grok, meta + code variants)  
+> Consolidated from `docs/*` (indexed in `docs/README.md`: the DeepSeek, Gemini, Grok and Meta AI notes and their code variants)  
 > **plus** *Strategic Engineering of Continual Learning Pipelines for Enterprise Coding Models* (telemetry → redaction → DPO/FIM → CL mitigations → LLMOps).  
 > Status: **whiteboard / research complete**; implementation not started.  
 > Last synthesized: 2026-07-23
@@ -31,7 +31,7 @@ Request
   → ALWAYS: redact + enqueue full cascade transcript for next training schedule
 ```
 
-- **“Not good enough”** = low confidence (e.g. top-1 / entropy &lt; 0.6), failed quality gate, user rejection, or pre-route complexity score above tier capacity.
+- **“Not good enough”** = low confidence (e.g. top-1 / entropy < 0.6), failed quality gate, user rejection, or pre-route complexity score above tier capacity.
 - Persist **weaker-tier outputs as rejected** and **winning tier (often frontier) as chosen** for DPO/ORPO.
 - Goal of the train loop: hard cases that needed GPU/frontier become solvable on **cheaper tiers next cycle**.
 - **Every session is captured** regardless of which provider finally answered.
@@ -173,9 +173,9 @@ Continual Learning Pipeline (offline, scheduled)
 **Goal:** Project is buildable, documented, and CI-ready before research code lands.
 
 - [ ] Expand root `.gitignore` (Rust/Cargo, models `*.gguf`, `.env`, secrets, `target/`, telemetry dumps)
-- [ ] Add `README.md` (vision, three-layer architecture, quickstart, status)
+- [x] Add `README.md` (vision, three-layer architecture, quickstart, status)
 - [ ] Add `LICENSE` (choose and document)
-- [ ] Add `rust-toolchain.toml` (Rust ≥ 1.80, wasm32-wasi / wasip1 targets as needed)
+- [ ] Add `rust-toolchain.toml` (Rust ≥ 1.85, the wasm32-wasip1 target as needed)
 - [ ] Add `.editorconfig` + `rustfmt.toml` / `clippy` lints in CI
 - [ ] Add GitHub Actions: `cargo fmt --check`, `clippy`, `test`, wasm build smoke
 - [ ] Secrets scanning in CI: **Gitleaks** and/or **TruffleHog** / detect-secrets
@@ -206,7 +206,7 @@ Continual Learning Pipeline (offline, scheduled)
 
 ### 1.1 Host / runtime setup
 
-- [ ] Install Rust 1.80+ toolchain + `wasm32-wasi` (or current wasip1 target name)
+- [ ] Install Rust 1.85+ toolchain + `wasm32-wasip1`
 - [ ] Build/install WasmEdge with `WASMEDGE_PLUGIN_WASI_NN_BACKEND=GGML`
 - [ ] Verify `wasmedge --version` reports GGML backend
 - [ ] Optional: CUDA WASI-NN plugin (`wasmedge-plugin-wasi_nn-cuda`) on a GPU host
@@ -218,7 +218,7 @@ Continual Learning Pipeline (offline, scheduled)
 - [ ] Run under WasmEdge on a machine with ≥ 8 GB RAM
 - [ ] Measure WASM heap via `wasmedge --enable-time-measuring` (or runtime stats)
 - [ ] Measure host RAM / VRAM (`/proc`, `nvidia-smi`)
-- [ ] **Pass criteria:** WASM heap stays **≪ 4 GB** (target &lt; 1 GB for metadata path); host absorbs model weight footprint
+- [ ] **Pass criteria:** WASM heap stays **≪ 4 GB** (target < 1 GB for metadata path); host absorbs model weight footprint
 - [ ] Record results in `bench/memory-separation.md`
 
 ### 1.3 Minimal Rust inference shim
@@ -425,7 +425,7 @@ Runs on GPU Linux hosts **outside** WASM.
 - [ ] Merge adapters offline for single-tenant edge; keep separate for multi-tenant hot-swap
 - [ ] Export → **Q4_K_M GGUF**
 - [ ] HumanEval / MBPP + corporate unit tests
-- [ ] Adapter shift: cosine similarity of logits vs base &lt; 0.5%
+- [ ] Adapter shift: cosine similarity of logits vs base < 0.5%
 - [ ] Publish `bench/model-report.md`
 
 **Exit criteria:** Published GGUF artifacts for small (+ large if ready) meeting correctness gates on a fixed eval suite.
@@ -563,7 +563,7 @@ Recommended default for enterprise schedule (research synthesis):
 - [ ] User/mode overrides: `Plan`/`Ask` may force stronger model; `Auto` uses cascade
 - [ ] Log `route_reason` + `cascade_path` (e.g. `cpu→gpu→frontier`)
 
-### 5.1 Complexity classifier (&lt; 10 ms)
+### 5.1 Complexity classifier (< 10 ms)
 
 - [ ] Score = f(token count, AST depth/node count, keyword weights)
   - keywords e.g. `refactor`, `debug`, `optimize` weighted higher; simple `complete` lower
@@ -573,8 +573,8 @@ Recommended default for enterprise schedule (research synthesis):
 
 ### 5.2 “Not good enough” → next tier
 
-- [ ] If **CPU** confidence &lt; **0.6** (or quality gate fail) → **GPU kicks in**, re-run
-- [ ] If **GPU** confidence &lt; threshold or quality fail → **frontier/enterprise** called
+- [ ] If **CPU** confidence < **0.6** (or quality gate fail) → **GPU kicks in**, re-run
+- [ ] If **GPU** confidence < threshold or quality fail → **frontier/enterprise** called
 - [ ] Return the first accepted answer to the user; keep lower-tier drafts for training only
 - [ ] Circuit breaker / max escalate rate / max frontier QPS
 - [ ] Metrics: CPU-only %, CPU→GPU %, GPU→frontier %, credits saved, added latency
@@ -596,7 +596,7 @@ Recommended default for enterprise schedule (research synthesis):
 - [ ] OpenTelemetry on harness + router + infer + training pipeline
 - [ ] Dashboards: tps, p95, heap, VRAM, cascade histogram, **credits/$ by provider**, train queue depth, **% resolved on CPU**
 
-**Exit criteria:** Load test shows routing overhead &lt; 10 ms decision; ≤20% leave CPU; frontier share material below always-frontier baseline; escalated sessions appear in next train job inputs.
+**Exit criteria:** Load test shows routing overhead < 10 ms decision; ≤20% leave CPU; frontier share material below always-frontier baseline; escalated sessions appear in next train job inputs.
 
 ---
 
@@ -798,13 +798,13 @@ Recommended default for enterprise schedule (research synthesis):
 
 | Doc / source | Role |
 |--------------|------|
-| `docs/deepseek.md` / `docs/grok.md` | Research prompt v3 (constraints, RQs, metrics, risks) |
-| `docs/gemini.md` | Dual-mode architecture deep-dive (heap, LoRA, distillation, TCO) |
-| `docs/meta.md` | Validated research report (model choice, routing, snippets) |
-| `docs/deepseek-code.md` | 7-step agent blueprint |
-| `docs/gemini-code.md` | ReAct harness steps (Python-oriented) |
-| `docs/grok-code.md` | **Recommended 10-step build plan + two-layer architecture** |
-| `docs/meta-code.md` | 14-step Claude Code reverse-engineering + WASM-mapped 10 steps |
+| `docs/research-prompt-v3.md` | Research prompt v3 (constraints, RQs, metrics, risks) |
+| `docs/dual-mode-wasm-architecture.md` | Dual-mode architecture deep-dive (heap, LoRA, distillation, TCO) |
+| `docs/distillation-and-cluster-report.md` | Validated research report (model choice, routing, snippets) |
+| `docs/agent-blueprint-7-steps.md` | 7-step agent blueprint |
+| `docs/react-harness-steps.md` | ReAct harness steps (Python-oriented) |
+| `docs/agent-build-plan-10-steps.md` | **Recommended 10-step build plan + two-layer architecture** |
+| `docs/claude-code-reverse-engineering.md` | 14-step Claude Code reverse-engineering + WASM-mapped 10 steps |
 | *Continual Learning Pipelines for Enterprise Coding Models* (2026-07-23) | Telemetry corpus, gateway redaction, DPO/FIM hard negatives, CF mitigations, Kubeflow LLMOps |
 
 Update this file as phases complete: mark checkboxes, note owners/dates, and link PRs.
