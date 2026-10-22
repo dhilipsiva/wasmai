@@ -1,3 +1,8 @@
+> **Superseded** (2026-10-22): wasmai was folded into [wasi-warden](https://github.com/dhilipsiva/wasi-warden) (decision D8), and this plan is kept as
+> history, not executed. What carried over (the provider router, its cost accounting and a versioned telemetry event)
+> and what did not (escalation on confidence, training on captured sessions, the cost claims) is in
+> [wasi-warden's docs/design/router.md](https://github.com/dhilipsiva/wasi-warden/blob/main/docs/design/router.md), with the open questions.
+
 # wasmai — Whiteboard → Production TODO
 
 > Consolidated from `docs/*` (indexed in `docs/README.md`: the DeepSeek, Gemini, Grok and Meta AI notes and their code variants)  

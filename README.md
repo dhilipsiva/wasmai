@@ -1,3 +1,7 @@
+> **Folded into [wasi-warden](https://github.com/dhilipsiva/wasi-warden)** (decision D8, 2026-10-21). Its router, telemetry and cost-model ideas now
+> live in [wasi-warden's docs/design](https://github.com/dhilipsiva/wasi-warden/tree/main/docs/design), which records what carried over and what did not. This
+> repository is kept as the research record and will be archived; the plan below is not being built.
+
 # wasmai
 
 **Credit-aware coding agent + org-owned WASM inference.**  
@@ -57,7 +61,7 @@ Router + Redaction Gateway  (capture every step)
 4. **Save for training** — the whole escalated conversation (weaker-tier attempts as rejects, frontier answer as chosen gold) is redacted and stored for the **next scheduled fine-tune**, so org models learn those hard cases and escalate less next cycle.
 
 Full phased plan, invariants, and ship gates: **[TODO.md](./TODO.md)**.  
-Research notes: **[docs/](./docs/README.md)**. Product decision: wasmai is being folded into wasi-warden (decision D8 under ADR-0001's thesis C in [products/DECISIONS.md](https://github.com/dhilipsiva/products/blob/main/DECISIONS.md)).  
+Research notes: **[docs/](./docs/README.md)**. Product decision: wasmai was folded into [wasi-warden](https://github.com/dhilipsiva/wasi-warden) (decision D8 under ADR-0001's thesis C in [products/DECISIONS.md](https://github.com/dhilipsiva/products/blob/main/DECISIONS.md)).  
 Agent project memory: **[AGENTS.md](./AGENTS.md)**.
 
 ---

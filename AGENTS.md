@@ -1,5 +1,9 @@
 # AGENTS.md — wasmai project memory
 
+> **Status (2026-10-22):** folded into [wasi-warden](https://github.com/dhilipsiva/wasi-warden) (decision D8). Do not implement this plan here: the router,
+> telemetry and cost-model work lives in wasi-warden's `docs/design/` and `hostd/src/router.rs`. This repository is the
+> research record, to be archived.
+
 High-signal context for humans and coding agents. Keep this short; update when architecture or phase status changes.
 
 ## One-liner
